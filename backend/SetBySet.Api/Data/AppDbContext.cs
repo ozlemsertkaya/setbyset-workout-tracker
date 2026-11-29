@@ -9,7 +9,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<User>()
+        modelBuilder.Entity<User>() //aynı e-posta iki kez kaydedilemez" kuralı
             .HasIndex(u => u.Email)
             .IsUnique();
     }
